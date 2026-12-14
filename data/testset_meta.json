@@ -1,0 +1,27 @@
+{
+  "name": "技术问答生成评测测试集 (QA generation)",
+  "version": "1.0",
+  "total_items": 52,
+  "categories": {
+    "Python编程": 10,
+    "数据结构与算法": 10,
+    "计算机网络": 10,
+    "数据库": 10,
+    "机器学习基础": 12
+  },
+  "difficulty_distribution": {
+    "easy": 4,
+    "medium": 27,
+    "hard": 21
+  },
+  "source": "自建：基于公开教材与技术资料整理，题目为作者原创改写，非复制任何题库",
+  "composition": "每条样本含 id / category / difficulty / question / context(含答案与干扰句) / reference_answer / key_points(2-5个) / source / annotation",
+  "annotation_method": "人工撰写标准答案与关键要点；reference_answer 为规范作答，key_points 为必须覆盖的要点短语；context 内含答案句与干扰句，用于抽取式基线",
+  "metric_design": {
+    "keypoint_coverage": "自研：归一化后按字符二元组重叠率(>=0.7)或精确子串判定要点是否被覆盖，取平均",
+    "rouge_l": "自研：字符级最长公共子序列(LCS)的 F1，手写动态规划实现",
+    "tfidf_cosine": "自研：字符二元组 TF-IDF 向量余弦，IDF 由参考语料统计",
+    "format_compliance": "自研：长度约束 + 拒答词/占位符惩罚 + 结尾标点检查"
+  },
+  "notes": "测试集用于可复现评测流水线演示；人工评分仅对 20 条子集标注，用于一致性分析"
+}

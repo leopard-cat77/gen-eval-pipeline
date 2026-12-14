@@ -1,0 +1,22 @@
+{
+  "baseline_models": ["extractive", "template", "noisy-0.1", "noisy-0.3", "noisy-0.5"],
+  "seeds": [13, 42, 2027],
+  "llm": {
+    "enabled": true,
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "temperatures": [0.0, 0.7, 1.3],
+    "repeats": 2,
+    "max_tokens": 256,
+    "timeout": 60,
+    "max_workers": 6
+  },
+  "metrics": ["keypoint_coverage", "rougel_f1", "tfidf_cosine", "format_compliance"],
+  "weights": {
+    "keypoint_coverage": 0.35,
+    "rougel_f1": 0.30,
+    "tfidf_cosine": 0.20,
+    "format_compliance": 0.15
+  }
+}
